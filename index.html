@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="A staff workspace for school student enrollment and admissions.">
+  <title>Enrollia · School enrollment workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="#overview" data-route-link="overview" aria-label="Enrollia overview">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-word">enrollia<span>.</span><small>SCHOOL PORTAL</small></span>
+        </a>
+
+        <button class="school-switch" id="schoolSwitch" type="button" aria-label="School workspace">
+          <span class="school-avatar" id="schoolAvatar">S</span>
+          <span class="school-text"><strong id="schoolName">My School</strong><small id="schoolYear">Academic year 2026–27</small></span>
+          <span class="icon-slot" data-icon="chevron"></span>
+        </button>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="nav-list" aria-label="Workspace pages">
+          <button class="nav-item active" type="button" data-route="overview"><span class="icon-slot" data-icon="grid"></span><span>Overview</span></button>
+          <button class="nav-item" type="button" data-route="applications"><span class="icon-slot" data-icon="inbox"></span><span>Applications</span><span class="nav-badge" id="pendingBadge">0</span></button>
+          <button class="nav-item" type="button" data-route="students"><span class="icon-slot" data-icon="users"></span><span>Students</span></button>
+          <button class="nav-item family-nav-item" type="button" data-route="family"><span class="icon-slot" data-icon="users"></span><span>Family portal</span></button>
+          <button class="nav-item" type="button" data-route="classes"><span class="icon-slot" data-icon="classroom"></span><span>Classes &amp; sections</span></button>
+          <button class="nav-item" type="button" data-route="fees"><span class="icon-slot" data-icon="fees"></span><span>School fees</span></button>
+        </nav>
+
+        <div class="nav-caption nav-caption-spaced">SCHOOL</div>
+        <nav class="nav-list" aria-label="School tools">
+          <button class="nav-item" type="button" data-route="documents"><span class="icon-slot" data-icon="folder"></span><span>Documents</span></button>
+          <button class="nav-item" type="button" data-route="reports"><span class="icon-slot" data-icon="chart"></span><span>Reports</span></button>
+          <button class="nav-item" type="button" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Account &amp; settings</span></button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="status-pulse"></span><span><strong>Local workspace</strong><small>Saved in this browser</small></span></div>
+        <button class="profile-button" id="profileButton" type="button" data-route="settings">
+          <span class="profile-avatar" id="profileAvatar">SA</span>
+          <span class="profile-copy"><strong id="profileName">School Administrator</strong><small id="profileRole">Administrator</small></span>
+          <span class="icon-slot profile-menu-icon" data-icon="more"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" type="button" aria-label="Open navigation"><span class="icon-slot" data-icon="menu"></span></button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span class="icon-slot" data-icon="search"></span><input id="globalSearch" type="search" placeholder="Search this workspace" autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <span class="connection-pill"><i></i> Preview mode</span>
+          <button class="top-avatar" type="button" data-route="settings" aria-label="Account settings" id="topAvatar">SA</button>
+        </div>
+      </header>
+      <main class="page-content" id="pageContent" tabindex="-1"></main>
+  <footer class="app-footer"><span>Enrollia · School portal</span><span>Local preview · data stays in this browser</span></footer>
+    </div>
+  </div>
+
+  <div class="modal-host" id="modalHost"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
